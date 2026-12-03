@@ -42,13 +42,7 @@ message Name {
 // 房间背景请求
 message Background {
   optional string background_url = 1; // 房间背景
-}
-
-// 群属性 background 的实际播放资源，与建房、进房和当前背景查询保持一致。
-message BackgroundPlayback {
-  string resource_url = 1; // 实际展示的完整资源 URL；静态兜底时为静态图地址。
-  string resource_type = 2; // 素材格式，沿用背景资源类型；空串表示按静态图展示。
-  optional int64 expires_at = 3; // UTC 秒级到期时间戳；未设置表示永久，客户端还原为 null。
+  optional string resource_url = 2; // 当前实际展示的完整资源 URL；群属性 background 仅设置本字段。
 }
 
 // 房间标签请求
